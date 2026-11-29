@@ -3,118 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>מתכוננות למבחן בעברית – כיתה ח׳</title>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<title>תרגול למבחן בעברית – שכבה ח׳</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✏️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF4FA;--card:#fff;--ink:#17294B;--mut:#5B6B88;--line:#CFE0F1;--hl:#FFE066;--ok:#17794F;--okb:#DDF4E8;--no:#B3362F;--nob:#FBE3E1;--ac:#2D5BD0;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A2E;--card:#16243D;--ink:#E8EFFB;--mut:#9DB0D0;--line:#26395C;--hl:#7A6A12;--ok:#6FD6A2;--okb:#133A2A;--no:#FF9A92;--nob:#46201F;--ac:#8FB0FF}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-button{touch-action:manipulation}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Rubik,Arial,sans-serif;line-height:1.7;font-size:17px;padding:16px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}
-main{max-width:720px;margin:0 auto}
-h1,h2{font-family:'Secular One',Rubik,sans-serif;font-weight:400;margin:0}
-h1{font-size:1.9rem;line-height:1.3}
-.sub{color:var(--mut);margin:4px 0 16px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-nav button{font:inherit;font-size:.9rem;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
-nav button[aria-current="true"]{border-color:var(--ac);background:var(--ac);color:#fff}
-nav button.done::after{content:" ✓"}
-button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px;background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px)}
-.sheet.plain{background-image:none}
-h2 span{background:var(--hl);padding:0 8px}
-.src{color:var(--mut);font-size:.9rem;margin:8px 0}
-.les p{margin:6px 0}
-.les b{background:var(--hl);padding:0 3px}
-.q{margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.q p{margin:0 0 8px;font-weight:500}
-.o{display:block;width:100%;text-align:right;font:inherit;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:10px 14px;min-height:48px;margin:8px 0;font-size:1.05rem;cursor:pointer}
-.o:disabled{cursor:default}
-.o.ok{border-color:var(--ok);background:var(--okb)}
-.o.no{border-color:var(--no);background:var(--nob)}
-.why{margin:8px 0 0;font-size:.95rem;color:var(--mut)}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-.bar span:last-child{display:flex;flex-wrap:wrap;gap:8px}
-.bar button{font:inherit;border:2px solid var(--ac);background:var(--ac);color:#fff;border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer}
-.bar button.g{background:transparent;color:var(--ac)}
-.score{font-weight:700}
-@media (min-width:700px){body{padding:28px;font-size:19px}main{max-width:820px}h1{font-size:2.4rem}.sheet{padding:28px}.q{padding:20px}}
-@media (max-width:480px){h1{font-size:1.6rem}.sheet{padding:16px}.bar{flex-direction:column;align-items:stretch}.bar span:last-child button{flex:1}}
+:root{--ink:#14233f;--paper:#f7faff;--card:#fff;--line:#d5e0f0;--blue:#2c8fdc;--mark:#ffe94d;--ok:#157a4a;--okbg:#dff5e8;--bad:#b3261e;--badbg:#fde5e3;--muted:#58698a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e8eefb;--paper:#0f1a2e;--card:#17253f;--line:#2b3d5e;--blue:#5db4f5;--mark:#c9a800;--ok:#6fdca2;--okbg:#12382a;--bad:#ff8f87;--badbg:#44201e;--muted:#9fb0cf;color-scheme:dark}}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 Heebo,Arial,sans-serif}
+header{padding:28px 18px 8px;max-width:760px;margin:auto}
+h1{font:400 clamp(30px,8vw,46px)/1.2 "Secular One",Heebo,sans-serif;margin:0 0 6px}
+h1 span{color:var(--blue)}
+.sub{color:var(--muted);margin:0 0 14px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s}
+.stat{font-size:14px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;max-width:760px;margin:auto;scrollbar-width:none}
+nav button{flex:none;font:500 15px Heebo,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:99px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav button.done::after{content:" ✓";color:var(--ok)}
+nav button[aria-selected=true].done::after{color:var(--paper)}
+main{max-width:760px;margin:auto;padding:18px}
+section{display:none}section.on{display:block}
+h2{font:400 28px/1.3 "Secular One",Heebo,sans-serif;margin:6px 0 12px}
+.tip{background:var(--card);border:1.5px solid var(--line);border-inline-start:6px solid var(--blue);border-radius:10px;padding:14px 16px;margin-bottom:22px}
+.tip b{font-weight:700}
+.tip ul{margin:6px 0 0;padding-inline-start:20px}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.q p{margin:0 0 10px;font-weight:500}
+.q p b{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.opt{display:block;width:100%;text-align:start;font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:focus-visible,nav button:focus-visible,.btn:focus-visible,.fc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.why{margin-top:10px;font-size:15px;color:var(--muted);display:none}
+.q.shown .why{display:block}
+.btn{font:700 16px Heebo,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;margin-top:6px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.res{font-weight:700;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.fc{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;min-height:74px;cursor:pointer;text-align:center}
+.fc small{display:block;color:var(--muted);font-size:13px}
+.fc.flip{background:var(--line);border-color:var(--blue)}
+.fc.flip small{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:22px;background:var(--card)}
+td,th{border:1.5px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--paper)}
+.wrap{overflow-x:auto}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 18px 40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<h1>מתכוננות למבחן בעברית</h1>
-<p class="sub">כיתה ח׳ · דצמבר 2026. בוחרות נושא, קוראות את ההסבר ומתרגלות.</p>
-<nav id="nav" aria-label="נושאים"></nav>
-<div id="v"></div>
-</main>
+<header>
+  <h1><span>תרגול למבחן בעברית</span></h1>
+  <p class="sub">שכבה ח׳ · חזרה לקראת המבחן בדצמבר 2026</p>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="stat"><span id="ptxt">0 מתוך 0 נכונות</span><button class="btn ghost" id="reset" style="margin:0;padding:3px 10px;font-size:13px">איפוס</button></div>
+</header>
+<nav><div id="tabs" role="tablist"></div></nav>
+<main id="main"></main>
+<footer>בהצלחה במבחן! 💪</footer>
+
 <script>
-const T=[
-{t:"הבנת הנקרא",s:"מומלץ לתרגל בכל יום",l:["קראי קודם את השאלות, ואז את הטקסט.","<b>חפשי את התשובה בטקסט</b> ולא בידע שלך.","סמני מילות מפתח: מספרים, שמות, מילות ניגוד."],
-p:"בני דור Z גדלו עם טלפון חכם ביד. מחקר בארצות הברית מצא שרבים מהם מעדיפים לקנות בגדים בחנות, אף שהם מבלים שעות ברשת. החוקרים הסבירו שהם רוצים למדוד ולהרגיש את הבד.",
-q:[["מה מצא המחקר?",["כולם קונים רק ברשת","רבים מעדיפים לקנות בגדים בחנות","בני דור Z לא אוהבים בגדים","החוקרים מעדיפים חנויות"],1,"המשפט השני בטקסט אומר זאת במפורש."],
-["מה הסיבה להעדפה, לפי החוקרים?",["המחירים בחנות זולים","אין להם טלפון חכם","הם רוצים למדוד ולהרגיש את הבד","החנויות קרובות לבית"],2,"הסיבה מופיעה במשפט האחרון."]]},
-{t:"אוצר מילים לפי ההקשר",s:"מבחן – חלק קבוע",l:["החליפי את המילה הלא מוכרת במילה שנראית לך מתאימה.","בדקי: <b>האם המשפט עדיין הגיוני?</b>","שימי לב למילים שמסביב: הן רומזות על המשמעות."],
-q:[["המורה שיבחה את התלמיד על מאמציו. שיבחה =",["האשימה","החמיאה","התעלמה","שאלה"],1,"ציון על מאמץ הוא דבר חיובי, ולכן החמיאה."],
-["הוא נאלץ לוותר על הטיול מפני שחלה. נאלץ =",["אולץ","רצה","סירב","שכח"],0,"המחלה הכריחה אותו, לכן אולץ."],
-["הנאום היה תמציתי: חמש דקות בלבד. תמציתי =",["ארוך","משעמם","קצר וממצה","רועש"],2,"הנקודתיים מסבירים: חמש דקות בלבד, כלומר קצר."]]},
-{t:"סוגריים ומירכאות",s:"חוטבים לשון, עמוד 55",l:["<b>סוגריים</b>: הסבר, דוגמה או מידע נוסף שאפשר לוותר עליו.","<b>מירכאות</b>: ציטוט מדויק, שם של יצירה, או מילה בהקשר מיוחד."],
-q:[["גיל ההתבגרות (בין 12 ל־18) הוא תקופה של שינויים. מה תפקיד הסוגריים?",["ציטוט","מידע מבהיר","שם יצירה","ניגוד"],1,"הסוגריים מוסיפים הבהרה על גיל ההתבגרות."],
-["אמר המורה: “המבחן ביום ראשון”. מה תפקיד המירכאות?",["ציטוט מדויק","הסבר מילה","הוספת דוגמה","שם ספר"],0,"המירכאות מסמנות את דברי המורה כפי שנאמרו."],
-["קראתי את “הנסיך הקטן”. מה תפקיד המירכאות?",["ציטוט","ציון שם יצירה","אירוניה","הרחבה"],1,"הנסיך הקטן הוא שם של ספר."]]},
-{t:"קשר לוגי: הוספה, ניגוד, ויתור",s:"עכשיו עברית, עמודים 37–50",l:["<b>הוספה</b>: בנוסף, גם, יתרה מזו.","<b>ניגוד</b>: אבל, לעומת זאת, ואילו.","<b>ויתור</b>: אף על פי ש, למרות ש, אם כי. קורה דבר ההפוך למצופה."],
-q:[["___ הוא למד המון, הוא נכשל במבחן.",["בנוסף לכך ש","אף על פי ש","לכן","כי"],1,"ללמוד המון אמור להצליח, אבל קרה ההפך, וזה ויתור."],
-["“בנוסף לכך, הספר גם זול.” איזה קשר זה?",["הוספה","ניגוד","ויתור","סיבה"],0,"בנוסף לכך מוסיף עוד יתרון."],
-["דנה אוהבת ספורט, ואילו אחותה מעדיפה ספרים. איזה קשר זה?",["הוספה","ניגוד","ויתור","תוצאה"],1,"שתי העדפות שונות זו מזו, והמילה ואילו מסמנת ניגוד."]]},
-{t:"הערת שוליים",s:"במחברת",l:["הערת שוליים באה כדי:","<b>לפרש</b> מילה או מושג · להפנות <b>למומחיות הכותב</b> ולהוסיף אמינות · להפנות למקורות נוספים · לציין <b>מראה מקום</b> של ציטוט · לציין איפה פורסם הטקסט · להרחיב מידע."],
-q:[["הערה: “אקלים: מזג האוויר הממוצע באזור לאורך שנים”. מה תפקידה?",["פירוש מושג","אמינות","ציון מקור","הרחבה"],0,"ההערה מסבירה מה פירוש המילה אקלים."],
-["הערה: “פרופ׳ לוי חוקר את הים כבר עשרים שנה”. מה תפקידה?",["פירוש מילה","הפניה למומחיות הכותב","ציון מראה מקום","ניגוד"],1,"היא מראה שהכותב מומחה, וזה מוסיף אמינות."],
-["הערה: “ראו גם: אתר משרד הבריאות”. מה תפקידה?",["הפניה למקורות נוספים","פירוש מילה","מומחיות הכותב","סיכום"],0,"ההערה שולחת את הקורא למקור נוסף."]]},
-{t:"משפט השוואה",s:"עכשיו עברית, עמוד 64 · תרגול 69–74",l:["משפט השוואה טוב כולל <b>נתון מכל צד</b> ומילת השוואה: לעומת זאת, ואילו, בעוד ש.","דוגמה: אחוז הבנים שקונים בגדים הוא 16%, לעומת זאת בקרב בנות הוא 29%."],
-q:[["בקרב בנים 16% קונים בגדים, ___ בקרב בנות 29%.",["ולכן","ואילו","בנוסף","כיוון ש"],1,"ואילו מציבה שני נתונים זה מול זה."],
-["איזה משפט הוא משפט השוואה טוב?",["הגרף יפה מאוד","29% קונים בגדים","בקרב בנים 16%, לעומת זאת בקרב בנות 29%","בנות קונות בגדים"],2,"רק הוא כולל שני נתונים ומילת השוואה."]]},
-{t:"מילים נרדפות ומנוגדות",s:"עכשיו עברית, עמוד 201",l:["<b>נרדפות</b>: משמעות דומה (גדול, ענק).","<b>מנוגדות</b>: משמעות הפוכה (גדול, קטן).","שימי לב: שאלה על נרדפות מבקשת דומה, ושאלה על מנוגדות מבקשת הפוך."],
-q:[["מה נרדף ל״נהדר״?",["גרוע","מצוין","קטן","איטי"],1,"נהדר ומצוין הן שתיהן חיוביות מאוד."],
-["מה ההפך מ״נדיב״?",["קמצן","אדיב","עשיר","שמח"],0,"נדיב נותן בשמחה, וקמצן חוסך ולא נותן."],
-["איזה זוג הוא מנוגד?",["חכם – נבון","מהיר – זריז","שמח – עצוב","יפה – נאה"],2,"שמח ועצוב הפוכים. שאר הזוגות נרדפים."]]},
-{t:"חלקי דיבור",s:"חוטבים לשון, עמודים 236–239",l:["<b>שם עצם</b>: אדם, מקום, חפץ או רעיון (ספר, חופש).","<b>שם תואר</b>: מתאר שם עצם (גדול, מרתק).","<b>פועל</b>: פעולה, ויש לו זמן (קרא, יקרא)."],
-q:[["הילדה הקטנה רצה בגינה. מהו שם התואר?",["ילדה","קטנה","רצה","גינה"],1,"קטנה מתארת את הילדה."],
-["התלמידים קראו ספר מרתק. מהו הפועל?",["תלמידים","קראו","ספר","מרתק"],1,"קראו היא פעולה בזמן עבר."],
-["איזו מילה היא שם עצם?",["מהיר","ישבו","חופש","יפה"],2,"חופש הוא רעיון, כלומר שם עצם."]]},
-{t:"צירופים: שם ותוארו וסמיכות",s:"חוטבים לשון, עמודים 243–246",l:["<b>שם ותוארו</b>: התואר מתאים לשם בזכר/נקבה, ביחיד/רבים ובידיעה: ילדה חכמה, הילדים החכמים.","<b>סמיכות</b>: שני שמות עצם צמודים. הראשון בלי ה׳ הידיעה: בית הספר, דלת הכיתה."],
-q:[["איזה צירוף נכון?",["ספרים מעניין","ספרים מעניינים","ספר מעניינים","ספרה מעניין"],1,"ספרים ברבים וזכר, ולכן מעניינים."],
-["איזה צירוף הוא סמיכות?",["דלת גדולה","כיתה גדולה","דלת הכיתה","תלמיד חכם"],2,"שני שמות עצם: דלת (בלי ה׳) וכיתה."],
-["התלמידה ___ זכתה בפרס.",["חכמה","החכמה","חכמים","החכם"],1,"התלמידה מיודעת, לכן גם התואר מיודע: החכמה."]]}
+const S=[
+{id:"parts",name:"חלקי הדיבר",title:"חלקי הדיבר – זיהוי",
+tip:`<b>בכל משפט קראו את המילה המודגשת ושאלו:</b><ul>
+<li><b>שם עצם</b> – שם של אדם, חפץ, מקום או מושג (ספר, עבודה, קיץ). אפשר להוסיף לו ה׳ הידיעה.</li>
+<li><b>שם תואר</b> – מתאר שם עצם ומתאים לו במין ובמספר (ילדה חכמה, ספרים מעניינים).</li>
+<li><b>פועל</b> – פעולה או מצב, ואפשר לשנות לו זמן (הסבירה ← תסביר).</li>
+<li><b>כינוי גוף</b> – מחליף שם עצם: אני, אתה, הוא, אנחנו, הם…</li></ul>`,
+q:[
+["הילדה <b>החכמה</b> פתרה את התרגיל.",["שם תואר","שם עצם","פועל","כינוי גוף"],"“החכמה” מתארת את הילדה."],
+["<b>הם</b> מטיילים בהרים בכל שנה.",["כינוי גוף","שם עצם","שם תואר","פועל"],"“הם” מחליף שמות של אנשים."],
+["התלמידים <b>הכינו</b> עבודה מרשימה.",["פועל","שם עצם","שם תואר","כינוי גוף"],"פעולה בעבר (להכין)."],
+["התלמידים הכינו <b>עבודה</b> מרשימה.",["שם עצם","שם תואר","פועל","כינוי גוף"],"אפשר לומר ״העבודה״, ובריבוי ״עבודות״."],
+["הספר הזה <b>מעניין</b> במיוחד.",["שם תואר","פועל","שם עצם","כינוי גוף"],"מתאר את הספר."],
+["<b>אנחנו</b> קוראים ספרים בספרייה.",["כינוי גוף","פועל","שם עצם","שם תואר"],"כינוי גוף בגוף ראשון רבים."],
+["המורה החדשה <b>הסבירה</b> את החומר.",["פועל","שם תואר","שם עצם","כינוי גוף"],"הסבירה – פעולה בעבר."],
+["הקינוח <b>הנהדר</b> נולד במטבח.",["שם תואר","שם עצם","פועל","כינוי גוף"],"מתאר את הקינוח."]
+]},
+{id:"links",name:"מילות קישור",title:"מילות קישור ותפקידן",
+tip:`<b>מילת קישור מחברת בין שני חלקי משפט, ויש לה תפקיד:</b><ul>
+<li><b>ניגוד:</b> אך, אבל, אולם, למרות ש…, אלא</li>
+<li><b>סיבה:</b> כי, מפני ש…, משום ש…, מכיוון ש…</li>
+<li><b>תוצאה:</b> לכן, ולכן, כך ש…, ולפיכך</li>
+<li><b>תנאי:</b> אם, אילו, בתנאי ש…</li>
+<li><b>מטרה:</b> כדי ש…, על מנת ש…</li>
+<li><b>זמן:</b> כאשר, לאחר ש…, לפני ש…, בזמן ש…</li>
+<li><b>הוספה:</b> גם, וגם, בנוסף, יתר על כן</li></ul>`,
+q:[
+["הוא למד הרבה, <b>ולמרות זאת</b> נכשל במבחן.",["ניגוד","סיבה","תוצאה","מטרה"],"הכישלון מפתיע ולכן זה ניגוד."],
+["נשארתי בבית <b>כי</b> ירד גשם.",["סיבה","תוצאה","תנאי","ניגוד"],"“כי” מסביר למה נשארתי."],
+["ירד גשם, <b>לכן</b> ביטלו את הטיול.",["תוצאה","סיבה","ניגוד","זמן"],"ביטול הטיול הוא התוצאה של הגשם."],
+["<b>אם</b> תתאמן כל יום, תשתפר.",["תנאי","סיבה","מטרה","הוספה"],"ההשתפרות תלויה בהתאמנות."],
+["למדתי הרבה <b>כדי ש</b>אצליח.",["מטרה","סיבה","תנאי","ניגוד"],"כדי ש… מציין מטרה."],
+["<b>לאחר ש</b>סיימנו, יצאנו הביתה.",["זמן","תנאי","ניגוד","מטרה"],"מציין סדר בזמן."],
+["הקינוח מפורסם, <b>אך</b> כמעט אף אחד לא יודע את סיפורו.",["ניגוד","הוספה","סיבה","מטרה"],"“אך” מציג ניגוד."],
+["הים יפה, <b>ובנוסף</b> המים נעימים.",["הוספה","ניגוד","סיבה","תנאי"],"“בנוסף” מוסיף עוד פרט."]
+]},
+{id:"smichut",name:"צירופי סמיכות",title:"צירופי סמיכות",
+tip:`<b>צירוף סמיכות</b> = שני שמות עצם צמודים שיוצרים רעיון אחד: <b>חדר מורים</b>.<ul>
+<li>ה׳ הידיעה באה רק לפני המילה השנייה: <b>חדר המורים</b> (לא ״החדר המורים״).</li>
+<li>המילה הראשונה משתנה לעיתים: ילדים ← <b>ילדי</b> השכונה, ספרים ← <b>ספרי</b> היסטוריה.</li>
+<li>אפשר לשאול: ״של מי?״ ← חדר <b>של המורים</b>.</li></ul>
+<p style="margin:10px 0 4px"><b>הצירופים מדף התרגול</b> (לחצו לגילוי המשפט):</p>`,
+cards:[["מנהלת בית הספר","מנהלת בית הספר בירכה את התלמידים"],["תלמידי הכיתה","תלמידי הכיתה יצאו לטיול"],["ספרי ההיסטוריה","ספרי ההיסטוריה בארון הספרים"],["ארון הספרים","ספרי ההיסטוריה בארון הספרים"],["חדר המורים","חדר המורים בקומה השנייה"],["ילדי השכונה","ילדי השכונה בתחרות הספורט"],["מערכת השעות","מערכת השעות החדשה פורסמה"],["קבוצת הכדורגל","קבוצת הכדורגל התאמנה"],["יום הולדת","יום ההולדת של אחותי"],["תושבי העיר","תושבי העיר בחגיגות שבועות"],["שיעורי בית","שיעורי הבית בחשבון"],["גן החיות","גן החיות מושך מבקרים"],["עבודת מחקר","עבודת המחקר של התלמידה"],["כוכבי לכת","כוכבי הלכת סביב השמש"],["חופשת הקיץ","חופשת הקיץ מתחילה ביוני"]],
+q:[
+["מהו צירוף הסמיכות במשפט: ״<b>ילדי השכונה</b> שיחקו כדורגל״?",["ילדי השכונה","שיחקו כדורגל","השכונה שיחקו","ילדי שיחקו"],"שני שמות עצם צמודים: ילדי + השכונה."],
+["איזה צירוף נכתב נכון?",["חדר המורים","החדר המורים","חדר מורים הגדול","חדרי המורה הזה"],"ה׳ הידיעה רק לפני המילה השנייה."],
+["איזה מהבאים הוא צירוף סמיכות?",["שיעורי בית","בית גדול","ילד שמח","הספר הישן"],"שיעורי + בית הם שני שמות עצם. גדול/שמח/ישן הם שמות תואר."],
+["מה צורת היחיד של ״<b>כוכבי</b> לכת״?",["כוכב לכת","כוכבים לכת","הכוכב לכת","כוכבת לכת"],"כוכבי ← כוכב."],
+["בחרו את צירוף הסמיכות הנכון בצורת רבים:",["ספרי היסטוריה","ספרים היסטוריה","ספרי ההיסטוריים","הספרים היסטוריה"],"הסמוך עובר צורת סמיכות: ספרים ← ספרי."]
+]},
+{id:"footnote",name:"הערות שוליים",title:"הערת שוליים – תפקידים",
+tip:`<b>הערת שוליים</b> מסומנת בכוכבית (*) בגוף הטקסט, והיא כתובה בתחתית העמוד או המאמר. תפקידיה:<ul>
+<li><b>1. הסבר</b> מילה שאינה מובנת</li>
+<li><b>2. הפניה</b> לקורא למקור מידע נוסף</li>
+<li><b>3. ציון מקור</b> שממנו צוטט הכתוב בטקסט</li>
+<li><b>4. ציון מומחיות</b> ומקצוע של הכותב (כדי ליצור אמינות)</li></ul>`,
+q:[
+["*תסמין – סימן חיצוני המעיד על מחלה.",["הסבר מילה","ציון מקור","הפניה למידע נוסף","ציון מומחיות"],"מסבירה מהי המילה."],
+["*ד״ר דנה לוי היא חוקרת אקלים באוניברסיטה העברית.",["ציון מומחיות","הסבר מילה","ציון מקור","הפניה למידע נוסף"],"נותנת למי שנאמר או נכתב את המומחיות."],
+["*הציטוט לקוח מתוך הספר ״חוטבים לשון״, עמ׳ 31.",["ציון מקור","הסבר מילה","ציון מומחיות","הפניה למידע נוסף"],"מציינת מאיפה הציטוט."],
+["*לקריאה נוספת בנושא ראו עמ׳ 50 בספר.",["הפניה למידע נוסף","ציון מקור","הסבר מילה","ציון מומחיות"],"מפנה את הקורא להמשך קריאה."],
+["*גפן – צמח מטפס שמגדלים ממנו ענבים.",["הסבר מילה","ציון מומחיות","הפניה למידע נוסף","ציון מקור"],"מסבירה מילה."]
+]},
+{id:"quotes",name:"מירכאות",title:"תפקידי המירכאות",
+tip:`<table><tr><th>תפקיד</th><th>דוגמה</th></tr>
+<tr><td>1. ציטוט / דיבור ישיר</td><td>המורה אמרה: “להוציא את הספר”</td></tr>
+<tr><td>2. לשון סגי נהור (הדובר מתכוון להיפך)</td><td>שמעון הוא ממש “כישרון מוזיקלי”</td></tr>
+<tr><td>3. מושג, שם או כינוי</td><td>נולדתי בבית החולים “בלינסון”</td></tr>
+<tr><td>4. מטפורה (משמעות שאולה)</td><td>אני “טובע” בים של עבודה</td></tr>
+<tr><td>5. סלנג</td><td>המסיבה הייתה פשוט “סבבה”</td></tr></table>`,
+q:[
+["הוא “טובע” בים של עבודה.",["מטפורה","סלנג","ציטוט","שם"],"הוא לא טובע באמת – משמעות שאולה."],
+["התלמידים “זרמו” עם ההחלטה לצאת לסרט.",["סלנג","מטפורה","ציטוט","שם"],"“זרמו” היא לשון דיבור."],
+["בית החולים “השרון” נמצא בפתח תקווה.",["שם","סלנג","ציטוט","סגי נהור"],"שם של מוסד."],
+["המורה אמרה לתלמיד: “יש לך הפרעה”.",["ציטוט","שם","סלנג","מטפורה"],"דיבור ישיר – המילים נאמרו כך."],
+["אני לומד בחטיבת “גולדה”.",["שם","סלנג","סגי נהור","ציטוט"],"שם של בית ספר."],
+["דניאל הוא ממש “כישרון מוזיקלי”. כולם יוצאים כשהוא מתחיל לנגן.",["לשון סגי נהור","ציטוט","שם","סלנג"],"הכוונה להפך – הוא מנגן גרוע."],
+["הסרט היה “מגניב”.",["סלנג","שם","ציטוט","סגי נהור"],"“מגניב” היא מילת סלנג."],
+["בספר “שמואל” מתואר סיפור המלכתו של שאול המלך.",["שם","מטפורה","סלנג","ציטוט"],"שם של ספר."]
+]},
+{id:"compare",name:"משפטי השוואה",title:"משפטי השוואה",
+tip:`<b>בכל משפט השוואה יש מילת קישור מתאימה:</b><ul>
+<li><b>דמיון:</b> כפי ש…, בדומה ל…, כמו…, כשם ש…, וגם</li>
+<li><b>הבדל:</b> לעומת זאת, ואילו, בשונה מ…, בניגוד ל…, מצד אחד… ומצד אחר…, שלא כמו</li></ul>
+<b>דוגמה לתמונה 1 (המבורגר וירקות):</b> ״ההמבורגר שמן, <u>ואילו</u> הירקות בריאים.״`,
+q:[
+["ההמבורגר שמן, ___ הירקות בריאים.",["ואילו","כמו","כשם ש","בדומה ל"],"יש הבדל בין שני הדברים."],
+["___ הפארק ירוק, גם היער ירוק.",["כשם ש","לעומת זאת","בניגוד ל","ואילו"],"שני הדברים דומים."],
+["בתמונה הראשונה יש מזון מהיר, ___ בשנייה ירקות.",["לעומת זאת","כמו","בדומה ל","כפי ש"],"הבדל בין התמונות."],
+["המכונית מהירה ___ הסוס.",["בניגוד ל","בדומה ל","כמו","כשם ש"],"צריך מילת הבדל, והמשפט מדבר על ניגוד."],
+["מצד אחד הרחוב שקט, ומצד אחר ___.",["הוא משעמם","הוא שקט","הוא אותו דבר","גם כן"],"נדרש הבדל: אחד חיובי, השני שלילי."]
+]},
+{id:"words",name:"אוצר מילים",title:"קשרים בין מילים",
+tip:`<b>בשאלות אנלוגיה</b> קודם קובעים מה הקשר בין הזוג המודגש, ואז מחפשים זוג עם אותו קשר:<ul>
+<li><b>מילים נרדפות:</b> אמיץ – נועז</li><li><b>מילים מנוגדות:</b> נדיב – קמצן</li></ul>`,
+q:[
+["הקשר בין <b>נדיב – קמצן</b> הוא כמו הקשר בין:",["אמיץ – פחדן","חכם – נבון","שמח – עליז","רחב – גדול"],"נדיב וקמצן מנוגדים, כמו אמיץ ופחדן."],
+["הקשר בין <b>זמני – קבוע</b> הוא כמו הקשר בין:",["קצר – ארוך","מהיר – זריז","יציב – איתן","נצחי – ממושך"],"שתי מילים מנוגדות."],
+["הקשר בין <b>להרחיב – לצמצם</b> הוא כמו הקשר בין:",["להגדיל – להקטין","להוסיף – לצרף","להרחיק – להתרחק","לשנות – להחליף"],"מנוגדים."],
+["הקשר בין <b>מהיר – זריז</b> הוא כמו הקשר בין:",["יפה – נאה","איטי – כבד","אמיץ – פחדן","חזק – חלש"],"מילים נרדפות."],
+["הקשר בין <b>להביט – להתבונן</b> הוא כמו הקשר בין:",["להקשיב – לשמוע","לדבר – לשתוק","ללכת – לעצור","לראות – להסתיר"],"שתי מילים נרדפות."],
+["הקשר בין <b>מכשול – מחסום</b> הוא כמו הקשר בין:",["דרך – שביל","פתרון – בעיה","קושי – הצלחה","מעבר – חסימה"],"מילים נרדפות."],
+["הקשר בין <b>להאיץ – להאט</b> הוא כמו הקשר בין:",["לזרז – לעכב","להתקדם – לנוע","למהר – להזדרז","לעצור – להפסיק"],"מנוגדים."],
+["הקשר בין <b>אמיץ – נועז</b> הוא כמו הקשר בין:",["חלש – שברירי","חכם – טיפש","נדיב – קמצן","רגוע – נסער"],"נרדפות."]
+]}
 ];
-let cur=0,A={};
-try{A=JSON.parse(localStorage.getItem("heb8")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("heb8",JSON.stringify(A))}catch(e){}};
-const $=id=>document.getElementById(id);
-const stat=i=>{const n=T[i].q.length;let d=0,c=0;T[i].q.forEach((x,j)=>{const a=A[i+"-"+j];if(a!==undefined){d++;if(a===x[2])c++}});return{n,d,c}};
-function nav(){$("nav").innerHTML=T.map((t,i)=>{const s=stat(i);return `<button data-i="${i}" ${i===cur?'aria-current="true"':''} class="${s.d===s.n?'done':''}">${t.t}</button>`}).join("")}
-function view(){
-const t=T[cur],s=stat(cur);
-let h=`<section class="sheet les"><h2><span>${t.t}</span></h2><div class="src">${t.s}</div>${t.l.map(x=>`<p>${x}</p>`).join("")}</section>`;
-if(t.p)h+=`<section class="sheet plain"><p>${t.p}</p></section>`;
-t.q.forEach((x,j)=>{const a=A[cur+"-"+j];
-h+=`<div class="q"><p>${x[0]}</p>`+x[1].map((o,k)=>`<button class="o ${a===undefined?'':k===x[2]?'ok':k===a?'no':''}" data-q="${j}" data-k="${k}" ${a===undefined?'':'disabled'}>${o}</button>`).join("");
-if(a!==undefined)h+=`<p class="why">${a===x[2]?'נכון! ':'לא נכון. '}${x[3]}</p>`;
-h+="</div>"});
-h+=`<div class="bar"><span class="score" aria-live="polite">${s.c} מתוך ${s.n} נכונות</span><span>`+
-(cur>0?`<button class="g" data-go="-1">הקודם</button> `:"")+(s.d?`<button class="g" data-reset="1">תרגול מחדש</button> `:"")+(cur<T.length-1?`<button data-go="1">הנושא הבא</button>`:"")+`</span></div>`;
-$("v").innerHTML=h}
-function draw(){nav();view()}
-document.addEventListener("click",e=>{
-const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-if(d.i!==undefined){cur=+d.i;draw();scrollTo(0,0)}
-else if(d.q!==undefined){A[cur+"-"+d.q]=+d.k;save();draw()}
-else if(d.go){cur+=+d.go;draw();scrollTo(0,0)}
-else if(d.reset){T[cur].q.forEach((x,j)=>delete A[cur+"-"+j]);save();draw()}});
-draw();
+const KEY="hebrew-prac-v1";let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=s=>document.querySelector(s);
+const total=S.reduce((n,s)=>n+s.q.length,0);
+function prog(){let ok=0,done=0;S.forEach(s=>{const r=st[s.id]||{};ok+=Object.values(r).filter(v=>v===1).length;done+=Object.keys(r).length});
+$("#pbar").style.width=(ok/total*100)+"%";$("#ptxt").textContent=ok+" מתוך "+total+" נכונות · נענו "+done;
+S.forEach(s=>{const r=st[s.id]||{};const b=document.querySelector('[data-t="'+s.id+'"]');b&&b.classList.toggle("done",Object.keys(r).length===s.q.length)})}
+function render(s){
+const sec=document.getElementById("s-"+s.id);const r=st[s.id]||{};
+let h=`<h2>${s.title}</h2><div class="tip">${s.tip}</div>`;
+if(s.cards)h+=`<div class="grid">`+s.cards.map(c=>`<button class="fc"><span>${c[0]}</span><small style="display:none">${c[1]}</small></button>`).join("")+`</div>`;
+h+=s.q.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p>`+sh(q[1]).map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join("")+`<div class="why">${q[2]}</div></div>`).join("");
+h+=`<div class="res" id="r-${s.id}"></div><button class="btn" data-again="${s.id}">תרגול מחדש של הנושא</button>`;
+sec.innerHTML=h;
+sec.querySelectorAll(".fc").forEach(b=>b.onclick=()=>{b.classList.toggle("flip");const sm=b.querySelector("small");sm.style.display=b.classList.contains("flip")?"block":"none"});
+sec.querySelectorAll(".q").forEach(qe=>{const i=+qe.dataset.i,ans=s.q[i][1][0];
+qe.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(qe.classList.contains("shown"))return;
+const good=b.dataset.o===ans;b.classList.add(good?"ok":"no");
+if(!good)qe.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o===ans)x.classList.add("ok")});
+qe.querySelectorAll(".opt").forEach(x=>x.disabled=true);qe.classList.add("shown");
+r[i]=good?1:0;st[s.id]=r;save();prog();sum(s)})});
+sec.querySelector("[data-again]").onclick=()=>{st[s.id]={};save();render(s);prog();window.scrollTo({top:0})}}
+function sum(s){const r=st[s.id]||{};const n=Object.keys(r).length;if(n<s.q.length)return;
+const ok=Object.values(r).filter(v=>v===1).length;
+$("#r-"+s.id).textContent=ok===s.q.length?"מושלם! "+ok+"/"+s.q.length+" 🎉":"סיימת: "+ok+" מתוך "+s.q.length+". כדאי לחזור על ההסברים ולנסות שוב."}
+const tabs=$("#tabs"),main=$("#main");
+S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.name;b.dataset.t=s.id;b.role="tab";b.onclick=()=>show(s.id);tabs.appendChild(b);
+const sec=document.createElement("section");sec.id="s-"+s.id;main.appendChild(sec);render(s)});
+function show(id){S.forEach(s=>{document.getElementById("s-"+s.id).classList.toggle("on",s.id===id);
+document.querySelector('[data-t="'+s.id+'"]').setAttribute("aria-selected",s.id===id)});
+try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo({top:0})}
+$("#reset").onclick=()=>{if(confirm("למחוק את כל ההתקדמות?")){st={};save();S.forEach(render);prog()}};
+const h=location.hash.slice(1);show(S.some(s=>s.id===h)?h:S[0].id);prog();
 </script>
 </body>
 </html>
