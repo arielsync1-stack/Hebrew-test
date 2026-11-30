@@ -281,11 +281,31 @@ const sec=document.createElement("section");sec.id="s-"+s.id;main.appendChild(se
 const gb=document.createElement("button");gb.textContent="ציון";gb.dataset.t="grade";gb.role="tab";gb.onclick=()=>show("grade");tabs.appendChild(gb);
 const gs=document.createElement("section");gs.id="s-grade";
 gs.innerHTML=`<h2>הציון שלי</h2><div class="tip">הציון מחושב לפי השאלות בסבב הנוכחי בכל נושא. שאלה שלא נענתה נחשבת כטעות.</div><button class="btn" id="calc">חשבי לי את הציון</button><div id="gr"></div>`;main.appendChild(gs);
-$("#calc").onclick=()=>{let ok=0,ans=0,rows="";
-S.forEach(s=>{const[o,d]=cnt(s);ok+=o;ans+=d;rows+=`<tr><td>${s.name}</td><td>${o} / ${N}</td></tr>`});
+let last=null;
+async function shareImg(){
+if(!last)return;try{await document.fonts.ready}catch(e){}
+const W=1080,rowH=84,H=560+last.list.length*rowH,c=document.createElement("canvas");c.width=W;c.height=H;
+const x=c.getContext("2d");x.direction="rtl";x.textAlign="center";
+x.fillStyle="#f7faff";x.fillRect(0,0,W,H);
+x.fillStyle="#2c8fdc";x.fillRect(0,0,W,16);
+const F='"Secular One",Heebo,Arial,sans-serif',B='Heebo,Arial,sans-serif';
+x.fillStyle="#14233f";x.font="54px "+F;x.fillText("תרגול למבחן בעברית – שכבה ח׳",W/2,110);
+x.fillStyle="#2c8fdc";x.font="260px "+F;x.fillText(String(last.g),W/2,380);
+x.fillStyle="#14233f";x.font="700 38px "+B;x.fillText(last.m,W/2,450);
+let y=520;x.textAlign="right";
+last.list.forEach(r=>{x.strokeStyle="#d5e0f0";x.lineWidth=2;x.beginPath();x.moveTo(90,y);x.lineTo(W-90,y);x.stroke();
+x.fillStyle="#14233f";x.font="500 40px "+B;x.textAlign="right";x.fillText(r[0],W-100,y+55);
+x.textAlign="left";x.font="700 40px "+B;x.fillText(r[1]+" / "+N,100,y+55);y+=rowH});
+c.toBlob(async b=>{const f=new File([b],"הציון-שלי.png",{type:"image/png"});
+try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"הציון שלי"});return}}catch(e){if(e&&e.name==="AbortError")return}
+const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="הציון-שלי.png";document.body.appendChild(a);a.click();a.remove();
+$("#shnote").textContent="השיתוף לא נתמך כאן, אז התמונה ירדה למכשיר. אפשר לשלוח אותה משם."},"image/png")}
+$("#calc").onclick=()=>{let ok=0,ans=0,rows="";const list=[];
+S.forEach(s=>{const[o,d]=cnt(s);ok+=o;ans+=d;list.push([s.name,o]);rows+=`<tr><td>${s.name}</td><td>${o} / ${N}</td></tr>`});
 const g=Math.round(ok/total*100);
 const m=g>=90?"מצוין! את מוכנה למבחן 🎉":g>=75?"טוב מאוד, עוד קצת חזרה ואת שם 💪":g>=55?"בדרך הנכונה, כדאי לחזור על ההסברים":"יש עוד מה לתרגל, נסי שוב נושא אחרי נושא";
-$("#gr").innerHTML=`<div class="big">${g}</div><div class="msg">${m}</div>`+(ans<total?`<p class="msg" style="color:var(--bad)">עדיין לא ענית על ${total-ans} שאלות</p>`:"")+`<div class="wrap"><table><tr><th>נושא</th><th>נכונות</th></tr>${rows}</table></div>`};
+$("#gr").innerHTML=`<div class="big">${g}</div><div class="msg">${m}</div>`+(ans<total?`<p class="msg" style="color:var(--bad)">עדיין לא ענית על ${total-ans} שאלות</p>`:"")+`<div class="wrap"><table><tr><th>נושא</th><th>נכונות</th></tr>${rows}</table></div><h3 style="margin:22px 0 8px">שיתוף הציון</h3><button class="btn" id="share">בחרי איך לשתף</button><p id="shnote" class="msg" style="margin-top:10px"></p>`;
+last={g,m,list};$("#share").onclick=shareImg};
 function show(id){[...S.map(s=>s.id),"grade"].forEach(x=>{document.getElementById("s-"+x).classList.toggle("on",x===id);
 document.querySelector('[data-t="'+x+'"]').setAttribute("aria-selected",x===id)});
 try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo({top:0})}
