@@ -54,6 +54,8 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:22px;back
 td,th{border:1.5px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
 th{background:var(--paper)}
 .wrap{overflow-x:auto}
+#gr .big{font:400 clamp(70px,24vw,120px)/1 "Secular One",Heebo,sans-serif;color:var(--blue);text-align:center;margin:18px 0 4px}
+#gr .msg{text-align:center;font-weight:700;margin-bottom:18px}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 18px 40px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -176,41 +178,119 @@ q:[
 ["הקשר בין <b>אמיץ – נועז</b> הוא כמו הקשר בין:",["חלש – שברירי","חכם – טיפש","נדיב – קמצן","רגוע – נסער"],"נרדפות."]
 ]}
 ];
-const KEY="hebrew-prac-v1";let st={};
+const X={
+parts:[
+["<b>הוא</b> נראה עייף מאוד.",["כינוי גוף","שם עצם","פועל","שם תואר"],"“הוא” מחליף שם של אדם."],
+["השמש <b>זורחת</b> בבוקר.",["פועל","שם עצם","שם תואר","כינוי גוף"],"פעולה בהווה (לזרוח)."],
+["קיבלנו <b>מתנה</b> יפה.",["שם עצם","שם תואר","פועל","כינוי גוף"],"אפשר לומר ״המתנה״ ו״מתנות״."],
+["קיבלנו מתנה <b>יפה</b>.",["שם תואר","שם עצם","פועל","כינוי גוף"],"מתאר את המתנה."],
+["<b>אתן</b> מכינות עוגה.",["כינוי גוף","פועל","שם עצם","שם תואר"],"כינוי גוף בגוף שני נקבות."],
+["הילדים <b>שרים</b> בחדר.",["פועל","שם עצם","שם תואר","כינוי גוף"],"שרים – פעולה (לשיר)."],
+["הגשם <b>החזק</b> ירד כל הלילה.",["שם תואר","פועל","שם עצם","כינוי גוף"],"מתאר את הגשם."],
+["<b>הכלב</b> נבח בחצר.",["שם עצם","שם תואר","פועל","כינוי גוף"],"שם של בעל חיים."]],
+links:[
+["הלכנו הביתה <b>מפני ש</b>התעייפנו.",["סיבה","תוצאה","ניגוד","מטרה"],"מסביר למה הלכנו."],
+["<b>אף על פי ש</b>היה קר, יצאנו לטיול.",["ניגוד","סיבה","תנאי","זמן"],"היה קר, ובכל זאת יצאנו."],
+["התאמנתי הרבה, <b>ולכן</b> ניצחתי.",["תוצאה","סיבה","ניגוד","מטרה"],"הניצחון הוא התוצאה."],
+["<b>כאשר</b> צלצל הפעמון, נכנסו לכיתה.",["זמן","מטרה","תנאי","ניגוד"],"קושר שני אירועים בזמן."],
+["נעלתי את הדלת <b>על מנת ש</b>איש לא ייכנס.",["מטרה","סיבה","תוצאה","זמן"],"על מנת ש… מציין מטרה."],
+["הוא חכם, <b>וגם</b> אמיץ.",["הוספה","ניגוד","סיבה","תנאי"],"מוסיף תכונה."],
+["<b>אילו</b> הייתי עשיר, הייתי טס לחו״ל.",["תנאי","סיבה","מטרה","הוספה"],"ההגשמה תלויה בתנאי."],
+["היו פקקים, <b>אולם</b> הגענו בזמן.",["ניגוד","סיבה","תוצאה","זמן"],"“אולם” מציין ניגוד."]],
+smichut:[
+["מצאו את צירוף הסמיכות: חופשת הקיץ מתחילה ביוני.",["חופשת הקיץ","מתחילה ביוני","הקיץ מתחילה","חופשת מתחילה"],"שני שמות עצם צמודים."],
+["מצאו את צירוף הסמיכות: ראינו את כוכבי הלכת.",["כוכבי הלכת","ראינו את","את כוכבי","הלכת ראינו"],"כוכבי + הלכת."],
+["איזה צירוף נכתב נכון?",["גן החיות","הגן החיות","גן החיה הזה","החיות גן"],"ה׳ הידיעה רק לפני המילה השנייה."],
+["מה צורת היחיד של ״<b>תושבי</b> העיר״?",["תושב העיר","תושבים העיר","התושב העיר","תושבת עיר"],"תושבי ← תושב."],
+["איזה צירוף נכתב נכון?",["ארון הספרים","הארון הספרים","ארון הספרים הגדולים","ארונות הספר"],"ה׳ הידיעה רק לפני המילה השנייה."],
+["איזה מהבאים אינו צירוף סמיכות?",["הכיתה גדולה","חדר מורים","יום הולדת","קבוצת כדורגל"],"״הכיתה גדולה״ הוא שם עצם ושם תואר."],
+["מה צורת היחיד של ״<b>ילדי</b> השכונה״?",["ילד השכונה","ילדים השכונה","הילד השכונה","ילדה שכונה"],"ילדי ← ילד."],
+["איזה מהבאים הוא צירוף סמיכות?",["מערכת שעות","מערכת חדשה","שעה ארוכה","ילד נחמד"],"מערכת + שעות – שני שמות עצם."]],
+footnote:[
+["*מסקנה – מה שמסיקים מתוך הנתונים.",["הסבר מילה","ציון מקור","הפניה למידע נוסף","ציון מומחיות"],"מסבירה מהי המילה."],
+["*פרופ׳ יוסי כהן הוא היסטוריון ומרצה באוניברסיטת תל אביב.",["ציון מומחיות","הסבר מילה","ציון מקור","הפניה למידע נוסף"],"מציינת מקצוע ומומחיות."],
+["*מתוך: אתר מכון ויצמן, 2022.",["ציון מקור","הסבר מילה","ציון מומחיות","הפניה למידע נוסף"],"מציינת מאיפה צוטט הכתוב."],
+["*להרחבה ראו את הפרק על מערכת השמש בספר.",["הפניה למידע נוסף","ציון מקור","הסבר מילה","ציון מומחיות"],"מפנה לקריאה נוספת."],
+["*סרן – קצין בדרגה נמוכה בצבא.",["הסבר מילה","ציון מומחיות","ציון מקור","הפניה למידע נוסף"],"מסבירה מילה לא מובנת."],
+["*אחות בכירה בבית חולים שיבא.",["ציון מומחיות","הסבר מילה","הפניה למידע נוסף","ציון מקור"],"מציינת את המקצוע והניסיון."],
+["*מדברי ראש העיר בטקס, 2021.",["ציון מקור","ציון מומחיות","הסבר מילה","הפניה למידע נוסף"],"מציינת מאיפה הציטוט."],
+["איך מסומנת הערת שוליים בגוף הטקסט?",["בכוכבית (*)","במירכאות","בקו תחתון","בסוגריים"],"בכוכבית, וההערה עצמה בתחתית."],
+["איפה כתובה הערת שוליים?",["בתחתית העמוד או המאמר","בראש העמוד","באמצע הפסקה","בכותרת"],"ה״שוליים״ הם בתחתית."]],
+quotes:[
+["הוא אמר: “אני בא מחר”.",["ציטוט","שם","סלנג","מטפורה"],"דיבור ישיר."],
+["אנחנו גרים ליד קניון “עזריאלי”.",["שם","ציטוט","סלנג","מטפורה"],"שם של מקום."],
+["הקבוצה “שברה” את היריבה 5:0.",["מטפורה","שם","ציטוט","סגי נהור"],"לא שברה באמת – משמעות שאולה."],
+["הבחינה הייתה “קלה”. כולם נכשלו.",["לשון סגי נהור","ציטוט","שם","סלנג"],"הכוונה להפך."],
+["יש שם אוכל “חבל על הזמן”.",["סלנג","שם","ציטוט","סגי נהור"],"ביטוי מדובר (סלנג)."],
+["קראנו את הספר “הנסיך הקטן”.",["שם","סלנג","ציטוט","מטפורה"],"שם של ספר."],
+["המורה קראה: “שקט בבקשה!”",["ציטוט","שם","סלנג","סגי נהור"],"המילים נאמרו כך."],
+["הוא נולד בבית החולים “הדסה”.",["שם","ציטוט","מטפורה","סלנג"],"שם של בית חולים."]],
+compare:[
+["הים עמוק, ___ הבריכה רדודה.",["לעומת זאת","כמו","כשם ש","בדומה ל"],"יש הבדל."],
+["___ הים כחול, כך גם השמיים כחולים.",["כשם ש","ואילו","בניגוד ל","לעומת זאת"],"דמיון."],
+["החתול ישן כל היום, ___ הכלב שומר על הבית.",["ואילו","כמו","כשם ש","בדומה ל"],"הבדל בין שניהם."],
+["הוא גבוה ___ אחיו.",["בדומה ל","בניגוד ל","ואילו","לעומת זאת"],"דמיון."],
+["הביטוי ״בשונה מ…״ מציין:",["הבדל","דמיון","סיבה","תנאי"],"בשונה = הבדל."],
+["הביטוי ״כפי ש…״ מציין:",["דמיון","הבדל","ניגוד","הבדל וניגוד"],"כפי ש = דמיון."]],
+words:[
+["הקשר בין <b>גבוה – נמוך</b> הוא כמו הקשר בין:",["חם – קר","יפה – נאה","גדול – ענק","שמח – עליז"],"מנוגדים."],
+["הקשר בין <b>שקט – רועש</b> הוא כמו הקשר בין:",["אור – חושך","בית – דירה","חכם – נבון","ללכת – להלך"],"מנוגדים."],
+["הקשר בין <b>שמח – עליז</b> הוא כמו הקשר בין:",["עצוב – מדוכדך","כועס – שמח","קר – חם","גבוה – נמוך"],"נרדפות."],
+["הקשר בין <b>להתחיל – לסיים</b> הוא כמו הקשר בין:",["לפתוח – לסגור","לבנות – להקים","לדבר – לומר","לראות – להביט"],"מנוגדים."],
+["הקשר בין <b>חכם – נבון</b> הוא כמו הקשר בין:",["יפה – נאה","קל – קשה","חם – קר","גבוה – נמוך"],"נרדפות."],
+["הקשר בין <b>גלוי – נסתר</b> הוא כמו הקשר בין:",["פתוח – סגור","ברור – מובן","שקט – דומם","מהיר – זריז"],"מנוגדים."],
+["הקשר בין <b>להתקרב – להתרחק</b> הוא כמו הקשר בין:",["להעלות – להוריד","להסתכל – להביט","לשאול – לבקש","לחשוב – להרהר"],"מנוגדים."],
+["הקשר בין <b>עצוב – מדוכדך</b> הוא כמו הקשר בין:",["שמח – עליז","שמח – עצוב","יום – לילה","גדול – קטן"],"נרדפות."]]
+};
+S.forEach(s=>s.q.push(...(X[s.id]||[])));
+const N=6,KEY="hebrew-prac-v2";let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const $=s=>document.querySelector(s);
-const total=S.reduce((n,s)=>n+s.q.length,0);
-function prog(){let ok=0,done=0;S.forEach(s=>{const r=st[s.id]||{};ok+=Object.values(r).filter(v=>v===1).length;done+=Object.keys(r).length});
-$("#pbar").style.width=(ok/total*100)+"%";$("#ptxt").textContent=ok+" מתוך "+total+" נכונות · נענו "+done;
-S.forEach(s=>{const r=st[s.id]||{};const b=document.querySelector('[data-t="'+s.id+'"]');b&&b.classList.toggle("done",Object.keys(r).length===s.q.length)})}
+const $=x=>document.querySelector(x);
+const total=S.length*N;
+function pick(s,prev){const all=s.q.map((_,i)=>i);return sh(all.filter(i=>!prev.includes(i))).concat(sh(all.filter(i=>prev.includes(i)))).slice(0,N)}
+function ensure(s){const o=st[s.id];if(!o||!Array.isArray(o.set)||o.set.length!==N||o.set.some(i=>!s.q[i]))st[s.id]={set:pick(s,[]),r:{}}}
+S.forEach(ensure);
+const cnt=s=>{const r=st[s.id].r;return[Object.values(r).filter(v=>v===1).length,Object.keys(r).length]};
+function prog(){let ok=0,done=0;S.forEach(s=>{const[o,d]=cnt(s);ok+=o;done+=d;
+const b=document.querySelector('[data-t="'+s.id+'"]');b&&b.classList.toggle("done",d===N)});
+$("#pbar").style.width=(ok/total*100)+"%";$("#ptxt").textContent=ok+" מתוך "+total+" נכונות · נענו "+done}
 function render(s){
-const sec=document.getElementById("s-"+s.id);const r=st[s.id]||{};
+const sec=document.getElementById("s-"+s.id),o=st[s.id];
 let h=`<h2>${s.title}</h2><div class="tip">${s.tip}</div>`;
 if(s.cards)h+=`<div class="grid">`+s.cards.map(c=>`<button class="fc"><span>${c[0]}</span><small style="display:none">${c[1]}</small></button>`).join("")+`</div>`;
-h+=s.q.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p>`+sh(q[1]).map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join("")+`<div class="why">${q[2]}</div></div>`).join("");
-h+=`<div class="res" id="r-${s.id}"></div><button class="btn" data-again="${s.id}">תרגול מחדש של הנושא</button>`;
+h+=o.set.map((qi,pos)=>{const q=s.q[qi];return `<div class="q" data-p="${pos}"><p>${pos+1}. ${q[0]}</p>`+sh(q[1]).map(t=>`<button class="opt" data-o="${t}">${t}</button>`).join("")+`<div class="why">${q[2]}</div></div>`}).join("");
+h+=`<div class="res" id="r-${s.id}"></div><button class="btn" data-again="1">סבב חדש עם שאלות אחרות</button>`;
 sec.innerHTML=h;
 sec.querySelectorAll(".fc").forEach(b=>b.onclick=()=>{b.classList.toggle("flip");const sm=b.querySelector("small");sm.style.display=b.classList.contains("flip")?"block":"none"});
-sec.querySelectorAll(".q").forEach(qe=>{const i=+qe.dataset.i,ans=s.q[i][1][0];
+sec.querySelectorAll(".q").forEach(qe=>{const pos=+qe.dataset.p,ans=s.q[o.set[pos]][1][0];
+const lock=()=>{qe.querySelectorAll(".opt").forEach(x=>x.disabled=true);qe.classList.add("shown")};
+if(o.r[pos]!==undefined){qe.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o===ans)x.classList.add("ok")});lock()}
 qe.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(qe.classList.contains("shown"))return;
 const good=b.dataset.o===ans;b.classList.add(good?"ok":"no");
 if(!good)qe.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o===ans)x.classList.add("ok")});
-qe.querySelectorAll(".opt").forEach(x=>x.disabled=true);qe.classList.add("shown");
-r[i]=good?1:0;st[s.id]=r;save();prog();sum(s)})});
-sec.querySelector("[data-again]").onclick=()=>{st[s.id]={};save();render(s);prog();window.scrollTo({top:0})}}
-function sum(s){const r=st[s.id]||{};const n=Object.keys(r).length;if(n<s.q.length)return;
-const ok=Object.values(r).filter(v=>v===1).length;
-$("#r-"+s.id).textContent=ok===s.q.length?"מושלם! "+ok+"/"+s.q.length+" 🎉":"סיימת: "+ok+" מתוך "+s.q.length+". כדאי לחזור על ההסברים ולנסות שוב."}
+lock();o.r[pos]=good?1:0;save();prog();sum(s)})});
+sec.querySelector("[data-again]").onclick=()=>{st[s.id]={set:pick(s,o.set),r:{}};save();render(s);prog();window.scrollTo({top:0})};
+sum(s)}
+function sum(s){const[ok,n]=cnt(s);if(n<N)return;
+$("#r-"+s.id).textContent=ok===N?"מושלם! "+ok+"/"+N+" 🎉":"סיימת: "+ok+" מתוך "+N+". כדאי לחזור על ההסברים וללחוץ על סבב חדש."}
 const tabs=$("#tabs"),main=$("#main");
-S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.name;b.dataset.t=s.id;b.role="tab";b.onclick=()=>show(s.id);tabs.appendChild(b);
+S.forEach(s=>{const b=document.createElement("button");b.textContent=s.name;b.dataset.t=s.id;b.role="tab";b.onclick=()=>show(s.id);tabs.appendChild(b);
 const sec=document.createElement("section");sec.id="s-"+s.id;main.appendChild(sec);render(s)});
-function show(id){S.forEach(s=>{document.getElementById("s-"+s.id).classList.toggle("on",s.id===id);
-document.querySelector('[data-t="'+s.id+'"]').setAttribute("aria-selected",s.id===id)});
+const gb=document.createElement("button");gb.textContent="ציון";gb.dataset.t="grade";gb.role="tab";gb.onclick=()=>show("grade");tabs.appendChild(gb);
+const gs=document.createElement("section");gs.id="s-grade";
+gs.innerHTML=`<h2>הציון שלי</h2><div class="tip">הציון מחושב לפי השאלות בסבב הנוכחי בכל נושא. שאלה שלא נענתה נחשבת כטעות.</div><button class="btn" id="calc">חשבי לי את הציון</button><div id="gr"></div>`;main.appendChild(gs);
+$("#calc").onclick=()=>{let ok=0,ans=0,rows="";
+S.forEach(s=>{const[o,d]=cnt(s);ok+=o;ans+=d;rows+=`<tr><td>${s.name}</td><td>${o} / ${N}</td></tr>`});
+const g=Math.round(ok/total*100);
+const m=g>=90?"מצוין! את מוכנה למבחן 🎉":g>=75?"טוב מאוד, עוד קצת חזרה ואת שם 💪":g>=55?"בדרך הנכונה, כדאי לחזור על ההסברים":"יש עוד מה לתרגל, נסי שוב נושא אחרי נושא";
+$("#gr").innerHTML=`<div class="big">${g}</div><div class="msg">${m}</div>`+(ans<total?`<p class="msg" style="color:var(--bad)">עדיין לא ענית על ${total-ans} שאלות</p>`:"")+`<div class="wrap"><table><tr><th>נושא</th><th>נכונות</th></tr>${rows}</table></div>`};
+function show(id){[...S.map(s=>s.id),"grade"].forEach(x=>{document.getElementById("s-"+x).classList.toggle("on",x===id);
+document.querySelector('[data-t="'+x+'"]').setAttribute("aria-selected",x===id)});
 try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo({top:0})}
-$("#reset").onclick=()=>{if(confirm("למחוק את כל ההתקדמות?")){st={};save();S.forEach(render);prog()}};
-const h=location.hash.slice(1);show(S.some(s=>s.id===h)?h:S[0].id);prog();
+$("#reset").onclick=()=>{if(confirm("למחוק את כל ההתקדמות?")){st={};S.forEach(ensure);save();S.forEach(render);prog()}};
+const hh=location.hash.slice(1);show(S.some(s=>s.id===hh)||hh==="grade"?hh:S[0].id);prog();
 </script>
 </body>
 </html>
